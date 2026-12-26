@@ -71,8 +71,8 @@ export function buildProfileModalHtml(profile, { isSelf = false, extraHtml = "" 
   `;
 }
 
-import { doc, updateDoc } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { updateProfile } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { updateProfile } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { auth, db } from "./config.js";
 import { fetchUserProfile } from "./users.js";
 

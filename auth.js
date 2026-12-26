@@ -4,12 +4,12 @@ import {
   signOut,
   sendPasswordResetEmail,
   updateProfile
-} from "https://https://gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
   doc,
   setDoc,
   serverTimestamp
-} from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { auth, db } from "./config.js";
 import { FOUNDER_EMAIL } from "./founder.js";
 

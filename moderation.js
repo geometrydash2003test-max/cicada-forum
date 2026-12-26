@@ -1,4 +1,4 @@
-import { doc, updateDoc } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { db, ROLES } from "./config.js";
 import { normalizeRoles, fetchUserProfile } from "./users.js";
 import { isFounderEmail } from "./auth.js";

@@ -1,4 +1,4 @@
-import { onAuthStateChanged } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { auth } from "./config.js";
 import { registerMember, loginMember, logoutMember, resetMemberPassword } from "./auth.js";
 import { ensureCurrentUserProfile, fetchUserProfile, clearUsersCache } from "./users.js";

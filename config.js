@@ -1,6 +1,6 @@
-import { initializeApp } from ""https://gstatic.com";
-import { getAuth } from ""https://gstatic.com";
-import { getFirestore } from ""https://gstatic.com";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 export const firebaseConfig = {
   apiKey: "AIzaSyA_exFiyoUbK7zVxg4CkZy_2JXFfuXeziE",
