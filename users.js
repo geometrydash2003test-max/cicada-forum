@@ -3,7 +3,7 @@ import {
   getDoc,
   getDocs,
   collection
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+} from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { db, ROLES } from "./config.js";
 
 const usersCache = new Map();
@@ -58,7 +58,7 @@ export function clearUsersCache() {
   usersCache.clear();
 }
 
-import { setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { setDoc, updateDoc, serverTimestamp } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { isFounderEmail } from "./auth.js";
 
 export async function ensureCurrentUserProfile(firebaseUser) {

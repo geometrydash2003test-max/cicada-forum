@@ -5,7 +5,7 @@ import {
   getDocs,
   setDoc,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+} from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { db, INITIAL_TOPICS } from "./config.js";
 
 export async function seedInitialTopicsIfNeeded() {
@@ -78,7 +78,7 @@ export async function createForumTopic(actor, { title, prefix = "ОТКРЫТО"
   return { id: topicId, ...payload };
 }
 
-import { deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { deleteDoc } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 export async function deleteForumTopic(actor, topicId) {
   if (!canCreateOrDeleteTopic(actor)) {
@@ -95,7 +95,7 @@ export async function deleteForumTopic(actor, topicId) {
   await deleteDoc(doc(db, "topics", cleanId));
 }
 
-import { updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { updateDoc } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { canToggleTopicStatus } from "./moderation.js";
 
 export async function toggleForumTopicStatus(actor, topicId) {
@@ -121,7 +121,7 @@ export async function toggleForumTopicStatus(actor, topicId) {
   return { id: topicId, ...current, closed: nextClosed, prefix: nextPrefix };
 }
 
-import { increment, orderBy, query } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { increment, orderBy, query } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { canReplyToTopic } from "./moderation.js";
 
 export async function fetchTopicPosts(topicId) {
@@ -242,7 +242,7 @@ export async function deleteTopicPost(actor, topicId, postId) {
   });
 }
 
-import { arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { arrayUnion, arrayRemove } from "https://https://gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 export async function togglePostLike(actor, topicId, postId) {
   if (!actor || actor.banned) {
