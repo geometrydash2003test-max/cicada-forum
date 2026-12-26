@@ -1,0 +1,121 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function myDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function notBanned() {
+      return signedIn() && myDoc().banned != true;
+    }
+
+    function isFounder() {
+      return signedIn() && (
+        request.auth.token.email == "geometrydash2003test@gmail.com" ||
+        ("founder" in myDoc().roles)
+      );
+    }
+
+    function isLeader() {
+      return notBanned() && ("leader" in myDoc().roles);
+    }
+
+    function isAdmin() {
+      return notBanned() && ("admin" in myDoc().roles);
+    }
+
+    function isDeputy() {
+      return notBanned() && ("deputy" in myDoc().roles);
+    }
+
+    function isFounderOrLeader() {
+      return isFounder() || isLeader();
+    }
+
+    match /users/{uid} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.banned == false
+        && (
+          request.auth.token.email == "geometrydash2003test@gmail.com" ||
+          request.resource.data.roles == ["user"]
+        );
+
+      allow update: if signedIn() && (
+        (
+          request.auth.uid == uid
+          && request.resource.data.roles == resource.data.roles
+          && request.resource.data.banned == resource.data.banned
+        )
+        || (
+          isFounder()
+          && resource.data.email != "geometrydash2003test@gmail.com"
+        )
+        || (
+          isFounder() && request.auth.uid == uid
+        )
+        || (
+          isLeader()
+          && resource.data.email != "geometrydash2003test@gmail.com"
+          && !("founder" in resource.data.roles)
+          && !("founder" in request.resource.data.roles)
+        )
+        || (
+          isAdmin()
+          && resource.data.email != "geometrydash2003test@gmail.com"
+          && !("founder" in resource.data.roles)
+          && request.resource.data.roles == resource.data.roles
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    match /topics/{topicId} {
+      allow read: if true;
+      allow create, delete: if isFounderOrLeader();
+      allow update: if isFounderOrLeader() || (
+        notBanned()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["repliesCount", "updatedAt"])
+      );
+
+      match /posts/{postId} {
+        allow read: if true;
+
+        allow create: if notBanned()
+          && request.resource.data.authorUid == request.auth.uid
+          && (
+            get(/databases/$(database)/documents/topics/$(topicId)).data.closed != true
+            || isFounder()
+            || isLeader()
+            || isAdmin()
+          );
+
+        allow update: if notBanned() && (
+          (
+            resource.data.authorUid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(["text", "editedAt"])
+          )
+          || request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(["likes"])
+        );
+
+        allow delete: if notBanned() && (
+          resource.data.authorUid == request.auth.uid
+          || isFounder()
+          || isLeader()
+          || isAdmin()
+          || isDeputy()
+        );
+      }
+    }
+  }
+}
